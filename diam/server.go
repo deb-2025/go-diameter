@@ -689,14 +689,14 @@ func (srv *Server) ListenAndServeTLS(certFile, keyFile string) error {
 	var config *tls.Config
 	if srv.TLSConfig == nil {
 		config = new(tls.Config)
+		var err error
+		config.Certificates = make([]tls.Certificate, 1)
+		config.Certificates[0], err = tls.LoadX509KeyPair(certFile, keyFile)
+		if err != nil {
+			return err
+		}
 	} else {
 		config = TLSConfigClone(srv.TLSConfig)
-	}
-	var err error
-	config.Certificates = make([]tls.Certificate, 1)
-	config.Certificates[0], err = tls.LoadX509KeyPair(certFile, keyFile)
-	if err != nil {
-		return err
 	}
 	conn, err := Listen(network, addr)
 	if err != nil {
