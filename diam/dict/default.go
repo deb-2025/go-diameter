@@ -11169,6 +11169,37 @@ var tgppsgdXML = `<?xml version="1.0" encoding="UTF-8"?>
     		</data>
 		</avp>
 
+		<avp name="Result-Code" code="268" must="M" may="P" must-not="V" may-encrypt="-">
+			<data type="Unsigned32"/>
+	 	</avp>
+
+		<avp name="Experimental-Result" code="297" must="M" may="P" must-not="V" may-encrypt="N">
+    		<data type="Grouped">
+      			<rule avp="Vendor-Id" required="true" max="1"/>
+      			<rule avp="Experimental-Result-Code" required="true" max="1"/>
+    		</data>
+  		</avp>
+
+  		<avp name="Experimental-Result-Code" code="298" must="M" may="P" must-not="V" may-encrypt="N">
+    		<data type="Unsigned32"/>
+  		</avp>
+
+		<avp name="Supported-Features" code="628" vendor-id="10415" must="V" may="M" may-encrypt="N">
+      		<data type="Grouped">
+        		<rule avp="Vendor-Id" required="true" max="1"/>
+        		<rule avp="Feature-List-ID" required="true" max="1"/>
+        		<rule avp="Feature-List" required="true" max="1"/>
+      		</data>
+    	</avp>
+
+		<avp name="MME-Number-for-MT-SMS" code="1645" must="V"	may="-" must-not="M" may-encrypt="N" vendor-id="10415">
+			<data type="OctetString"/>
+		</avp>
+
+		<avp name="SGSN-Number" code="1489" must="V,M" may-encrypt="N" vendor-id="10415">
+			<data type="OctetString"/>
+		</avp>
+
 		<avp name="SM-Enumerated-Delivery-Failure-Cause" code="3304" vendor-id="10415" must="M,V" may-encrypt="N">
     		<data type="Enumerated">
         		<item code="0" name="MEMORY_CAPACITY_EXCEEDED"/>
@@ -11201,7 +11232,7 @@ var tgppsgdXML = `<?xml version="1.0" encoding="UTF-8"?>
         		<rule avp="AVP" required="false"/>
     		</data>
 		</avp>
-
+         
 		<avp name="HSS-ID" code="3325" vendor-id="10415" must="M,V" may-encrypt="N">
     		<data type="OctetString"/>
 		</avp>
@@ -11214,6 +11245,68 @@ var tgppsgdXML = `<?xml version="1.0" encoding="UTF-8"?>
     		<data type="UTF8String"/>
 		</avp>
 
+        <avp name="SM-Delivery-Outcome" code="3316" must="M,V" vendor-id="10415" may="-" must-not="-" may-encrypt="N" >
+    		<data type="Grouped" >
+        		<rule avp="MME-SM-Delivery-Outcome" required="false" max="1" pointer="true" />
+        		<rule avp="MSC-SM-Delivery-Outcome" required="false" max="1" pointer="true" />
+        		<rule avp="SGSN-SM-Delivery-Outcome" required="false" max="1" pointer="true" />
+        		<rule avp="IP-SM-GW-SM-Delivery-Outcome" required="false" max="1" pointer="true" />
+        		<rule avp="SMSF-3GPP-SM-Delivery-Outcome" required="false" max="1" pointer="true" />
+        		<rule avp="SMSF-Non-3GPP-SM-Delivery-Outcome" required="false" max="1" pointer="true" />
+        		<rule avp="AVP" required="false" />
+    		</data>
+		</avp>
+ 
+		<avp name="MME-SM-Delivery-Outcome" code="3317" must="M,V" vendor-id="10415" may="-" must-not="-" may-encrypt="N" >
+    		<data type="Grouped" >
+        		<rule avp="SM-Delivery-Cause" required="false" max="1" pointer="true" />
+        		<rule avp="Absent-User-Diagnostic-SM" required="false" max="1" pointer="true" />
+    		</data>
+		</avp>
+ 
+		<avp name="MSC-SM-Delivery-Outcome" code="3318" must="M,V" vendor-id="10415" may="-" must-not="-" may-encrypt="N">
+    		<data type="Grouped" >
+        		<rule avp="SM-Delivery-Cause" required="false" max="1" pointer="true" />
+        		<rule avp="Absent-User-Diagnostic-SM" required="false" max="1" pointer="true" />
+    		</data>
+		</avp>
+ 
+		<avp name="SGSN-SM-Delivery-Outcome" code="3319" must="M,V" vendor-id="10415" may="-" must-not="-" may-encrypt="N">
+    		<data type="Grouped" >
+        		<rule avp="SM-Delivery-Cause" required="false" max="1" pointer="true" />
+        		<rule avp="Absent-User-Diagnostic-SM" required="false" max="1" pointer="true" />
+    		</data>
+		</avp>
+ 
+		<avp name="IP-SM-GW-SM-Delivery-Outcome" code="3320" must="M,V" vendor-id="10415" may="-" must-not="-" may-encrypt="N" >
+    		<data type="Grouped" >
+       			 <rule avp="SM-Delivery-Cause" required="false" max="1" pointer="true" />
+        		 <rule avp="Absent-User-Diagnostic-SM" required="false" max="1" pointer="true" />
+    		</data>
+		</avp>
+ 
+		<avp name="SMSF-3GPP-SM-Delivery-Outcome" code="3336" must="M,V" vendor-id="10415" may="-" must-not="-" may-encrypt="N">
+    		<data type="Grouped" >
+        		<rule avp="SM-Delivery-Cause" required="false" max="1" pointer="true" />
+        		<rule avp="Absent-User-Diagnostic-SM" required="false" max="1" pointer="true" />
+    		</data>
+		</avp>
+ 
+		<avp name="SMSF-Non-3GPP-SM-Delivery-Outcome" code="3337" must="M,V" vendor-id="10415" may="-" must-not="-" may-encrypt="N">
+    		<data type="Grouped" >
+        		<rule avp="SM-Delivery-Cause" required="false" max="1" pointer="true" />
+        		<rule avp="Absent-User-Diagnostic-SM" required="false" max="1" pointer="true" />
+    		</data>
+		</avp>
+ 
+		<avp name="SM-Delivery-Cause" code="3321" must="M,V" vendor-id="10415" may="-" must-not="-" may-encrypt="N" >
+    		<data type="Enumerated" >
+       			 <item code="0" name="UE_ MEMORY_CAPACITY_EXCEEDED"  />
+        		 <item code="1" name="ABSENT_USER"  />
+        		 <item code="2" name="SUCCESSFUL_TRANSFER"  />
+    		</data>
+		</avp>
+		
 		<avp name="OFR-Flags" code="3328" vendor-id="10415" must="M,V" may-encrypt="N">
     		<data type="Unsigned32"/>
 		</avp>
@@ -11238,7 +11331,7 @@ var tgppsgdXML = `<?xml version="1.0" encoding="UTF-8"?>
     		<data type="Unsigned32"/>
 		</avp>
 
-		<avp name="User-Identifier" code="3102" must="M,V" may="-" must-not="-" may-encrypt="N">
+		<avp name="User-Identifier" code="3102" vendor-id="10415" must="M,V" may="-" must-not="-" may-encrypt="N">
    		 	<data type="Grouped" >
         		<rule avp="User-Name" required="false" max="1" pointer="true" />
         		<rule avp="MSISDN" required="false" max="1" pointer="true" />
@@ -11247,6 +11340,10 @@ var tgppsgdXML = `<?xml version="1.0" encoding="UTF-8"?>
         		<rule avp="AVP" required="false" />
     		</data>
 		</avp>
+         
+	    <avp name="User-Name" code="1" must="M" may="P" must-not="V" may-encrypt="Y" vendor-id="10415">
+           <data type="UTF8String"/>
+        </avp>
 
 		<avp name="MSISDN" code="701" must="M,V" may="-" must-not="-" may-encrypt="N" vendor-id="10415">
            <data type="OctetString"   />
